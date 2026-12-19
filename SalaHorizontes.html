@@ -1,2 +1,222 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Horizontes · FOTOGRAMA</title><link rel="stylesheet" href="css/base.css"></head><body><header><a href="index.html">FOTOGRAMA</a></header><main><h1>Horizontes</h1><div id="films" data-room="horizontes"></div><a href="Salas.html">Volver a salas</a><script src="js/catalogo-config.js"></script><script src="js/catalogo.js"></script><script src="js/catalogo-inicial.js"></script></main></body></html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Horizontes · FOTOGRAMA</title>
+    <meta name="description" content="Un recorrido interactivo por el cine de animación: seis salas, 22 películas y fichas conectadas a una API pública.">
+    <link rel="icon" href="media/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="./css/galeria.css" />
+      <link rel="stylesheet" href="vendor/aos-2.3.4.css">
+    <link rel="stylesheet" href="css/fotograma.css">
+  </head>
+
+  <body id="inicio" data-room="horizontes">
+    <header class="topbar" role="banner">
+      <div class="topbar__main">
+        <a class="brand" href="index.html" aria-label="Ir a inicio">
+          <img src="media/logo_fotograma.svg" alt="Logo" class="brand__logo" />
+        </a>
+
+        <div class="actions">
+          <button type="button"
+            class="iconbtn"
+            id="searchBtn" aria-controls="search"
+            aria-label="Abrir buscador"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10.5 3a7.5 7.5 0 105.03 13.06l3.2 3.2a1 1 0 001.42-1.42l-3.2-3.2A7.5 7.5 0 0010.5 3zm0 2a5.5 5.5 0 110 11 5.5 5.5 0 010-11z"
+              />
+            </svg>
+          </button>
+
+          <div class="search" id="search" hidden>
+            <label class="sr-only" for="searchInput">Buscar</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar película o director…"
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="button"
+            class="iconbtn burger"
+            id="menuBtn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16a1 1 0 100-2H4a1 1 0 000 2zm16 4H4a1 1 0 100 2h16a1 1 0 100-2zm0 6H4a1 1 0 100 2h16a1 1 0 100-2z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal" id="nav">
+          <a class="nav__link" href="Salas.html">SALAS</a>
+          <a class="nav__link" href="contexto.html">CONTEXTO</a>
+          <a class="nav__link" href="seleccion.html">MI SELECCIÓN<span class="selection-count" aria-hidden="true"></span></a>
+        </nav>
+      </div>
+    </header>
+
+    <h1 class="titulo-sala">HORIZONTES</h1>
+    <p class="about-sala">Encontrar una vocación, imaginar el futuro o elegir el siguiente paso. Tres películas sobre deseos que crecen y decisiones que dejan huella.</p><p class="catalogue-status" id="catalogueStatus" role="status" aria-live="polite">Conectando con el catálogo de películas…</p>
+    <section
+      class="gallery"
+      id="gallery"
+      aria-label="Películas de horizontes por scroll"
+    >
+      <div class="sticky" id="sticky">
+        <div class="track" id="track"></div>
+
+        <div class="gallery-controls" role="group" aria-label="Navegación por películas">
+          <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Película anterior" disabled>←</button>
+          <div class="gallery-position"><a href="Salas.html" id="galleryRoom"></a><span id="galleryPosition" role="status" aria-live="polite">—</span></div>
+          <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Película siguiente" disabled>→</button>
+        </div>
+
+     
+        <div class="endActions" id="endActions" aria-hidden="true" inert>
+          <button class="endBtn primary" id="btnContinue" type="button">
+            Continuar recorrido
+          </button>
+          <button class="endBtn" id="btnExit" type="button">
+            Salir del recorrido
+          </button>
+        </div>
+
+        <div class="loadingLayer" id="loadingLayer" aria-hidden="false">
+          <div class="loadingCard">
+            <div class="spinner"></div>
+            <div>
+              <div class="loadingTitle" id="loadingTitle">
+                Cargando películas de horizontes…
+              </div>
+              <div class="loadingSub" id="loadingSub">Preparando el recorrido</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="modalOverlay" id="modalOverlay" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mTitle"
+      >
+        <button type="button" class="modalClose" id="modalClose" aria-label="Cerrar">
+          ×
+        </button>
+
+        <div class="modalGrid">
+          <div class="modalMedia">
+            <img id="mImg" src="media/logo_fotograma.svg" alt="" />
+          </div>
+
+          <div class="modalInfo">
+            <div class="modalKicker">HORIZONTES</div>
+            <h2 class="modalTitle" id="mTitle">—</h2>
+            <div class="modalMeta" id="mMeta">—</div>
+
+            <div class="modalFacts" id="mFacts"></div>
+
+            <nav class="modal-navigation" aria-label="Películas de esta sala"><button class="gallery-arrow" id="modalPrev" type="button" aria-label="Ficha anterior">←</button><span id="modalPosition"></span><button class="gallery-arrow" id="modalNext" type="button" aria-label="Ficha siguiente">→</button></nav>
+            <div class="modalActions"><button class="btn favorite-button" id="mFavorite" type="button">Guardar película</button>
+              <a class="btn" id="mSource" href="https://ghibliapi.vercel.app/" target="_blank" rel="noopener"
+                >Fuente del catálogo</a
+              >
+              <a class="btn ghost" id="mCatalogue" href="https://www.ghibli.jp/works/" target="_blank" rel="noopener"
+                >Studio Ghibli</a
+              >
+              <button class="btn ghost" id="mCloseBtn" type="button">
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer data-aos="fade-up" class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h3 class="footer-title">FOTOGRAMA</h3>
+          <a
+            class="footer-top"
+            href="#inicio"
+            aria-label="Volver al inicio de la página"
+          >
+            ↑ Volver a arriba
+          </a>
+        </div>
+
+        <nav class="footer-col" aria-label="Enlaces del sitio">
+          <h4 class="footer-subtitle">Visita</h4>
+          <ul class="footer-links">
+            <li><a href="contexto.html">Contexto</a></li>
+            <li><a href="Salas.html">Salas</a></li>
+            <li><a href="index.html">Inicio</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h4 class="footer-subtitle">El archivo</h4>
+          <div class="footer-address">
+            <ul class="footer-meta">
+              <li>Cine de animación · 22 películas</li>
+              <li><a href="https://ghibliapi.vercel.app/">Ghibli API</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span><noscript>2026</noscript> FOTOGRAMA</span>
+
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a
+          class="footer-smalllink"
+          href="https://ghibliapi.vercel.app/"
+          target="_blank"
+          rel="noopener"
+        >
+          Datos del catálogo
+        </a>
+
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a
+          class="footer-smalllink"
+          href="https://www.ghibli.jp/works/"
+          target="_blank"
+          rel="noopener"
+        >
+          Películas del estudio
+        </a>
+      </div>
+    </footer>
+    <link
+      rel="stylesheet"
+      href="vendor/jquery-ui-1.13.2.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery-fallback.js"></script>
+    <script src="vendor/jquery-ui-1.13.2.min.js"></script>
+    <script defer src="./js/catalogo-config.js"></script>
+    <script defer src="./js/catalogo.js"></script>
+    <script defer src="vendor/aos-2.3.4.js"></script>
+    <script defer src="./js/favoritos.js"></script>
+    <script defer src="./js/script.js"></script>
+    <script defer src="./js/galeria-movimiento.js"></script>
+    <script defer src="./js/sinopsis.js"></script>
+    <script defer src="./js/sala.js"></script>
+  </body>
+</html>
