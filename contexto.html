@@ -1,2 +1,200 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contexto · FOTOGRAMA</title><link rel="stylesheet" href="css/base.css"></head><body><header><a href="index.html">FOTOGRAMA</a></header><main><h1>Hay mundos que solo existen dibujados.</h1><p>Un recorrido por el cine de animación.</p><a href="Salas.html">Explorar salas</a></main></body></html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contexto · FOTOGRAMA</title>
+
+    <meta name="description" content="Un recorrido interactivo por el cine de animación: seis salas, 22 películas y fichas conectadas a una API pública.">
+    <link rel="icon" href="media/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/contexto.css" />
+      <link rel="stylesheet" href="vendor/aos-2.3.4.css">
+    <link rel="stylesheet" href="css/fotograma.css">
+  </head>
+
+  <body id="inicio" class="context-page">
+    <header class="topbar" role="banner">
+      <div class="topbar__main">
+        
+        <a class="brand" href="index.html" aria-label="Ir a inicio">
+          <img src="media/logo_fotograma.svg" alt="Logo" class="brand__logo" />
+        </a>
+
+        
+        <div class="actions">
+          
+          <button
+            class="iconbtn"
+            id="searchBtn" aria-controls="search"
+            aria-label="Abrir buscador"
+            aria-expanded="false"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10.5 3a7.5 7.5 0 105.03 13.06l3.2 3.2a1 1 0 001.42-1.42l-3.2-3.2A7.5 7.5 0 0010.5 3zm0 2a5.5 5.5 0 110 11 5.5 5.5 0 010-11z"
+              />
+            </svg>
+          </button>
+
+          
+          <div class="search" id="search" hidden>
+            <label class="sr-only" for="searchInput">Buscar</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar película o director…"
+              autocomplete="off"
+            />
+          </div>
+
+          
+          <button
+            class="iconbtn burger"
+            id="menuBtn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="nav"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16a1 1 0 100-2H4a1 1 0 000 2zm16 4H4a1 1 0 100 2h16a1 1 0 100-2zm0 6H4a1 1 0 100 2h16a1 1 0 100-2z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        
+        <nav class="nav" aria-label="Navegación principal" id="nav">
+          <a class="nav__link" href="Salas.html">SALAS</a>
+          <a class="nav__link" href="contexto.html" aria-current="page"
+            >CONTEXTO</a
+          >
+          <a class="nav__link" href="seleccion.html">MI SELECCIÓN<span class="selection-count" aria-hidden="true"></span></a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="scroller" id="scroller">
+      <main class="story" id="story">
+        <section class="pin">
+          <div class="stage"></div>
+          <div class="fog"></div>
+
+          <div class="layer L-text">
+            <div class="text">
+              <span class="context-kicker">EL UNIVERSO DE STUDIO GHIBLI</span>
+              <h1>Hay mundos que solo<br>existen dibujados.</h1>
+              <p>Un bosque habitado, una ciudad entre las nubes, un castillo que camina. Descubre sus historias a través de seis salas.</p>
+              <div class="context-strip" role="group" aria-label="Un vistazo al recorrido">
+                <img src="media/films/58611129-2dbc-4a81-a72f-77ddfc1b1b49.jpg" alt="Mi vecino Totoro">
+                <img src="media/films/cd3d059c-09f4-4ff3-8d63-bc765a5184fa.jpg" alt="El castillo ambulante">
+                <img src="media/films/758bf02e-3122-46e0-884e-67cf83df1786.jpg" alt="Ponyo en el acantilado">
+              </div>
+              <a class="context-direct" href="Salas.html">Ver las salas <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="layer L-media">
+            <div class="media">
+              <div class="images-wrap">
+                <div class="image-title">Elige un mundo. Encuentra tu próxima película.</div>
+                <figure class="img-card">
+                  <img src="media/films/dc2e6bd1-8156-4886-adff-b39e6043af0c.jpg" alt="Imagen de El viaje de Chihiro" />
+                  <span class="badge">El viaje de Chihiro · 2001</span>
+                </figure>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-primary" id="btnRecorrido" type="button">
+                  Seguir recorrido
+                </button>
+                <button class="btn btn-ghost" id="btnSalas" type="button">
+                  Explorar las salas
+                </button>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="hint" aria-hidden="true">↓ scroll</div>
+
+    <footer data-aos="fade-up" class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h3 class="footer-title">FOTOGRAMA</h3>
+          <a
+            class="footer-top"
+            href="#inicio"
+            aria-label="Volver al inicio de la página"
+          >
+            ↑ Volver a arriba
+          </a>
+        </div>
+
+        <nav class="footer-col" aria-label="Enlaces del sitio">
+          <h4 class="footer-subtitle">Visita</h4>
+          <ul class="footer-links">
+            <li><a href="contexto.html">Contexto</a></li>
+            <li><a href="Salas.html">Salas</a></li>
+            <li><a href="index.html">Inicio</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h4 class="footer-subtitle">El archivo</h4>
+          <div class="footer-address">
+            <ul class="footer-meta">
+              <li>Cine de animación · 22 películas</li>
+              <li><a href="https://ghibliapi.vercel.app/">Ghibli API</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span><noscript>2026</noscript> FOTOGRAMA</span>
+
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a
+          class="footer-smalllink"
+          href="https://ghibliapi.vercel.app/"
+          target="_blank"
+          rel="noopener"
+        >
+          Datos del catálogo
+        </a>
+
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a
+          class="footer-smalllink"
+          href="https://www.ghibli.jp/works/"
+          target="_blank"
+          rel="noopener"
+        >
+          Películas del estudio
+        </a>
+      </div>
+    </footer>
+
+    <link
+      rel="stylesheet"
+      href="vendor/jquery-ui-1.13.2.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery-fallback.js"></script>
+    <script src="vendor/jquery-ui-1.13.2.min.js"></script>
+
+    <script defer src="./js/catalogo-config.js"></script>
+    <script defer src="./js/catalogo.js"></script>
+    <script defer src="vendor/aos-2.3.4.js"></script>
+    <script defer src="./js/favoritos.js"></script>
+    <script defer src="./js/script.js"></script>
+    <script defer src="./js/contexto.js"></script>
+  </body>
+</html>

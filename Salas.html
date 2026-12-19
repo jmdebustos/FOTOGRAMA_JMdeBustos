@@ -1,2 +1,104 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Salas · FOTOGRAMA</title><link rel="stylesheet" href="css/base.css"></head><body><header><a href="index.html">FOTOGRAMA</a></header><main><h1>Salas</h1><nav><ul><li><a href="SalaAventuras.html">Aventuras</a></li><li><a href="SalaFantasia.html">Fantasía</a></li><li><a href="SalaHorizontes.html">Horizontes</a></li><li><a href="SalaMemoria.html">Memoria</a></li><li><a href="SalaNaturaleza.html">Naturaleza</a></li><li><a href="SalaVinculos.html">Vínculos</a></li></ul></nav></main></body></html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Las seis salas · FOTOGRAMA</title>
+    <meta name="description" content="Un recorrido interactivo por el cine de animación: seis salas, 22 películas y fichas conectadas a una API pública.">
+    <link rel="icon" href="media/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/salas.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+      <link rel="stylesheet" href="vendor/aos-2.3.4.css">
+    <link rel="stylesheet" href="css/fotograma.css">
+  </head>
+  <body id="inicio">
+    <header class="topbar" role="banner">
+      <div class="topbar__main">
+        
+        <a class="brand" href="index.html" aria-label="Ir a inicio">
+          <img src="media/logo_fotograma.svg" alt="Logo" class="brand__logo" />
+        </a>
+
+        
+        <div class="actions">
+          
+          <button type="button"
+            class="iconbtn"
+            id="searchBtn" aria-controls="search"
+            aria-label="Abrir buscador"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10.5 3a7.5 7.5 0 105.03 13.06l3.2 3.2a1 1 0 001.42-1.42l-3.2-3.2A7.5 7.5 0 0010.5 3zm0 2a5.5 5.5 0 110 11 5.5 5.5 0 010-11z"
+              />
+            </svg>
+          </button>
+
+          
+          <div class="search" id="search" hidden>
+            <label class="sr-only" for="searchInput">Buscar</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar película o director…"
+              autocomplete="off"
+            />
+          </div>
+
+          
+          <button type="button"
+            class="iconbtn burger"
+            id="menuBtn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16a1 1 0 100-2H4a1 1 0 000 2zm16 4H4a1 1 0 100 2h16a1 1 0 100-2zm0 6H4a1 1 0 100 2h16a1 1 0 100-2z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        
+        <nav class="nav" aria-label="Navegación principal" id="nav">
+          <a class="nav__link" href="Salas.html" aria-current="page">SALAS</a>
+          <a class="nav__link" href="contexto.html">CONTEXTO</a>
+          <a class="nav__link" href="seleccion.html">MI SELECCIÓN<span class="selection-count" aria-hidden="true"></span></a>
+        </nav>
+      </div>
+    </header>
+
+    <h1 class="titulo-salas">SALAS</h1>
+    <div class="scene" role="group" aria-label="Carrusel de salas. Usa el scroll, arrastra o pulsa las flechas del teclado.">
+      <div class="carousel-wrapper">
+        <div class="carousel">
+          <div class="carousel-item" role="link" tabindex="0" aria-label="Entrar en aventuras" data-url="SalaAventuras.html"><h2>AVENTURAS</h2><img src="media/films/2baf70d1-42bb-4437-b551-e5fed5a87abe.jpg" alt="El castillo en el cielo" draggable="false"></div>
+          <div class="carousel-item" role="link" tabindex="0" aria-label="Entrar en naturaleza" data-url="SalaNaturaleza.html"><h2>NATURALEZA</h2><img src="media/films/0440483e-ca0e-4120-8c50-4c8cd9b965d6.jpg" alt="La princesa Mononoke" draggable="false"></div>
+          <div class="carousel-item" role="link" tabindex="0" aria-label="Entrar en fantasía" data-url="SalaFantasia.html"><h2>FANTASÍA</h2><img src="media/films/dc2e6bd1-8156-4886-adff-b39e6043af0c.jpg" alt="El viaje de Chihiro" draggable="false"></div>
+          <div class="carousel-item" role="link" tabindex="0" aria-label="Entrar en memoria" data-url="SalaMemoria.html"><h2>MEMORIA</h2><img src="media/films/4e236f34-b981-41c3-8c65-f8c9000b94e7.jpg" alt="Recuerdos del ayer" draggable="false"></div>
+          <div class="carousel-item" role="link" tabindex="0" aria-label="Entrar en horizontes" data-url="SalaHorizontes.html"><h2>HORIZONTES</h2><img src="media/films/67405111-37a5-438f-81cc-4666af60c800.jpg" alt="El viento se levanta" draggable="false"></div>
+          <div class="carousel-item" role="link" tabindex="0" aria-label="Entrar en vínculos" data-url="SalaVinculos.html"><h2>VÍNCULOS</h2><img src="media/films/758bf02e-3122-46e0-884e-67cf83df1786.jpg" alt="Ponyo en el acantilado" draggable="false"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">SCROLL / ARRASTRA<nav class="room-shortcuts" aria-label="Acceso directo a las salas"><a href="SalaAventuras.html">Aventuras</a><a href="SalaNaturaleza.html">Naturaleza</a><a href="SalaFantasia.html">Fantasía</a><a href="SalaMemoria.html">Memoria</a><a href="SalaHorizontes.html">Horizontes</a><a href="SalaVinculos.html">Vínculos</a></nav></div>
+
+    <link
+      rel="stylesheet"
+      href="vendor/jquery-ui-1.13.2.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery-fallback.js"></script>
+    <script src="vendor/jquery-ui-1.13.2.min.js"></script>
+    <script defer src="./js/catalogo-config.js"></script>
+    <script defer src="./js/catalogo.js"></script>
+    <script defer src="vendor/aos-2.3.4.js"></script>
+    <script defer src="./js/favoritos.js"></script>
+    <script defer src="./js/script.js"></script>
+    <script defer src="./js/salas.js"></script>
+  </body>
+</html>
