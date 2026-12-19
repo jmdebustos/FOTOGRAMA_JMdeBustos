@@ -1,0 +1,1 @@
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif}header,main{padding:clamp(24px,6vw,80px)}a{color:inherit}h1{font-size:clamp(40px,10vw,110px);margin:0 0 24px}li{margin:16px 0}main{max-width:1000px}img{max-width:100%}
