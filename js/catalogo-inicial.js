@@ -1,0 +1,2 @@
+const grid=document.querySelector('#films');
+FotoCatalogue.getFilms().then(({films})=>{const room=FotoConfig.rooms.find(r=>r.key===grid.dataset.room);for(const id of room.ids){const film=films.find(f=>f.id===id);if(!film)continue;const article=document.createElement('article');const title=document.createElement('h2');title.textContent=FotoCatalogue.title(film);const img=document.createElement('img');FotoCatalogue.setImage(img,film);article.append(title,img);grid.append(article);}}).catch(()=>{grid.textContent='No se ha podido cargar el catálogo.';});
