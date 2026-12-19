@@ -1,0 +1,110 @@
+
+:root { color-scheme: light; --intro-ink: #000; }
+.theme-toggle {
+  flex: 0 0 42px;
+  order: 0;
+  color: #000;
+  border-radius: 50%;
+  transition: background-color .2s ease, color .2s ease;
+}
+.theme-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle svg[hidden] { display: none; }
+.theme-toggle:hover { background: #000; color: #fff; }
+.theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.theme-toggle--floating {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #0003;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-fondo: #000;
+  --color-textos: #fff;
+  --bg: #000;
+  --fg: #fff;
+  --muted: rgba(255, 255, 255, .68);
+  --muted2: rgba(255, 255, 255, .5);
+  --border: rgba(255, 255, 255, .22);
+  --intro-ink: #fff;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] #loading-screen { background: #000; color: #fff; }
+html[data-theme="dark"] .topbar { background-color: #000; }
+html[data-theme="dark"] .topbar.is-scrolled { background-color: rgba(0,0,0,.92); box-shadow: 0 6px 20px #0005; }
+html[data-theme="dark"] .brand__logo,
+html[data-theme="dark"] .logo { filter: invert(1); }
+html[data-theme="dark"] .nav__link:hover,
+html[data-theme="dark"] .titulo-salas { color: #fff; }
+html[data-theme="dark"] .iconbtn { color: #fff; }
+html[data-theme="dark"] .theme-toggle:hover { background: #fff; color: #000; }
+html[data-theme="dark"] .theme-toggle--floating { background: #000; color: #fff; border-color: #fff6; }
+html[data-theme="dark"] .theme-toggle--floating:hover { background: #fff; color: #000; }
+html[data-theme="dark"] .site-footer { background: #000; border-color: #fff3; }
+html[data-theme="dark"] .footer-bottom { border-color: #fff2; }
+html[data-theme="dark"] .search input { color: #fff; }
+html[data-theme="dark"] .search input::placeholder { color: #aaa; }
+html[data-theme="dark"] .search-fallback,
+html[data-theme="dark"] .ui-autocomplete.ui-widget-content { background: #000; color: #fff; border-color: #fff4; }
+html[data-theme="dark"] .search-fallback a,
+html[data-theme="dark"] .ui-widget-content a { color: #fff; }
+html[data-theme="dark"] .ui-autocomplete .ui-menu-item-wrapper.ui-state-active { background: #fff; color: #000; }
+html[data-theme="dark"] .catalogue-status,
+html[data-theme="dark"] .detail-status,
+html[data-theme="dark"] .scroll-indicator { color: #aaa; }
+html[data-theme="dark"] .catalogue-retry { color: #82aaff; }
+html[data-theme="dark"] .hud,
+html[data-theme="dark"] .endActions,
+html[data-theme="dark"] .hint { background: rgba(0,0,0,.92); color: #fff; border-color: #fff4; }
+html[data-theme="dark"] .endBtn,
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] #scroller .btn { background: #000; color: #fff; border-color: #fff4; }
+html[data-theme="dark"] .endBtn.primary,
+html[data-theme="dark"] #scroller .btn-primary { color: #82aaff; border-color: #82aaff; }
+html[data-theme="dark"] .endBtn:hover,
+html[data-theme="dark"] .endBtn:focus-visible { color: #fff; border-color: #fff; }
+html[data-theme="dark"] .btn:hover { color: #ee7ab8; border-color: #ee7ab8; }
+html[data-theme="dark"] #scroller .btn-ghost:hover { color: #fff; border-color: #fff; }
+html[data-theme="dark"] #scroller .badge { background: rgba(0,0,0,.92); color: #fff; border-color: #fff3; }
+html[data-theme="dark"] #scroller .img-card,
+html[data-theme="dark"] .image-unavailable { background: #151515; }
+html[data-theme="dark"] #scroller .fog {
+  background: radial-gradient(closest-side at 50% 40%,#ffffff0d,transparent 65%), radial-gradient(closest-side at 30% 70%,#ffffff08,transparent 55%);
+}
+html[data-theme="dark"] .modal { background: rgba(0,0,0,.95); color: #fff; border-color: #fff3; }
+html[data-theme="dark"] .modalMedia { border-color: #fff2; }
+html[data-theme="dark"] .modalClose { background: #000; color: #fff; border-color: #fff5; }
+html[data-theme="dark"] .modalTitle,
+html[data-theme="dark"] .factValue { color: #fff; }
+html[data-theme="dark"] .modalKicker,
+html[data-theme="dark"] .modalMeta,
+html[data-theme="dark"] .factLabel { color: #aaa; }
+html[data-theme="dark"] .fact { background: #000; border-color: #fff4; }
+html[data-theme="dark"] .fact:hover { border-color: #ee7ab8; }
+html[data-theme="dark"] .loadingCard { background: rgba(255,255,255,.94); color: #000; border-color: #0003; }
+html[data-theme="dark"] .loadingSub { color: #555; }
+html[data-theme="dark"] .spinner { border-color: #0003; border-top-color: #000; }
+
+html[data-theme="dark"] body.animacion-page { background: #fff; color: #000; }
+html[data-theme="dark"] .reveal-circle { background: #fff; border-color: #000; }
+html[data-theme="dark"] .circular-text span { color: #000; }
+html[data-theme="dark"] .center-image { filter: invert(1); }
+html[data-theme="dark"] .center-image.zoom-in { filter: invert(1) brightness(.3) blur(3px); }
+@media (max-width: 380px) { .brand__logo { width: 128px; } }
+@media (max-width: 820px) { .theme-toggle--floating { top: 16px; right: 16px; } }
